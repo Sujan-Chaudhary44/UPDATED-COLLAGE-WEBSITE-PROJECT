@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex College - Events & News</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .event-slider {
+      position: relative;
+      width: 100%;
+      max-width: 1200px;
+      margin: auto;
+      overflow: hidden;
+    }
+    .slide {
+      position: relative;
+      display: none;
+    }
+    .slide img {
+      width: 100%;
+      display: block;
+    }
+    .overlay {
+      position: absolute;
+      bottom: 20px;
+      left: 30px;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 15px;
+      border-radius: 5px;
+    }
+    .overlay h2 {
+      margin: 0;
+      font-size: 2em;
+    }
+    .overlay p {
+      margin: 5px 0 0;
+      font-size: 1.2em;
+    }
+    .nav-dots {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+      display: flex;
+      gap: 8px;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      background: #fff;
+      border-radius: 50%;
+      cursor: pointer;
+      opacity: 0.6;
+    }
+    .dot.active {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="index.html">🏛️ Apex College</a>
+      <nav id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="courses.html">Courses</a>
+        <a class="active" href="events.html">Events</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container text-center">
+      <h1>News & Events</h1>
+      <p>Stay updated with the latest events and news from Apex College.</p>
+    </div>
+  </section>
+
+  <!-- Event Slider -->
+  <div class="event-slider">
+    <div class="slide">
+      <img src="./Untitled design.jpg" alt="Teachers’ Day Celebration 2082 ">
+      <div class="overlay">
+        <h2>Teachers’ Day Celebration 2082</h2>
+        <p>Jul 18, 2025</p>
+      </div>
+    </div>
+    <div class="slide">
+      <img src="./Grade XI Orientation Program 2082 for Apex collage Baneshwor, Kathmandu.jpg" alt="Grade XI Orientation Program 2082">
+      <div class="overlay">
+        <h2>Grade XI Orientation Program 2082</h2>
+        <p>Jul 09, 2025</p>
+      </div>
+    </div>
+    <div class="slide">
+      <img src="./make notice card for Apex collage where notice of lists are written in text with notice published date (1).jpg" alt="+2 Admission, Entrance, Result & Inquiry NOTICE">
+      <div class="overlay">
+        <h2>+2 Admission, Entrance, Result & Inquiry NOTICE</h2>
+        <p>Jul 13, 2025</p>
+      </div>
+    </div>
+    <div class="slide">
+      <img src="./make notice card for Apex collage where notice of lists are written in text with notice published date (2).jpg" alt="Apex Monsoon Cricksal, Futsal, and Basketball 2082 NOTICE">
+      <div class="overlay">
+        <h2>Apex Monsoon Cricksal, Futsal, and Basketball 2082 NOTICE</h2>
+        <p>Jun 15, 2025</p>
+      </div>
+    </div>
+    <div class="nav-dots"></div>
+  </div>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Apex College. All rights reserved.</p>
+    <div>
+      <a href="about.html">About</a>
+      <a href="courses.html">Courses</a>
+      <a href="events.html">Events</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const slides = document.querySelectorAll('.slide');
+    const dotsContainer = document.querySelector('.nav-dots');
+    let currentIndex = 0;
+
+    slides.forEach((_, index) => {
+      const dot = document.createElement('div');
+      dot.classList.add('dot');
+      dot.addEventListener('click', () => {
+        currentIndex = index;
+        showSlide(currentIndex);
+      });
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = document.querySelectorAll('.dot');
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.style.display = i === index ? 'block' : 'none';
+        dots[i].classList.toggle('active', i === index);
+      });
+    }
+
+    function nextSlide() {
+      currentIndex = (currentIndex + 1) % slides.length;
+      showSlide(currentIndex);
+    }
+
+    setInterval(nextSlide, 5000);
+    showSlide(currentIndex);
+  </script>
+</body>
+</html>
